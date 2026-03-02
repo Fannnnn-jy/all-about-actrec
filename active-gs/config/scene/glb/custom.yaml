@@ -1,0 +1,6 @@
+scene_name: glb/custom
+scene_id: /home/ghr/fs/Junyi/active-gs/data/textured_mesh/training_set/ProcTHOR-Val-960.glb
+mesh_path: null
+has_missing_surface: false
+scene_up_axis: y
+planner_up_axis: z
