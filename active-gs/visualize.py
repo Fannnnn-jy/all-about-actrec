@@ -15,19 +15,23 @@ warnings.simplefilter("ignore")
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def _get_mp_context():
+    return mp.get_context("spawn")
+
+
 @click.command()
 @click.option("--gaussian_file", "-G", type=str, help="gaussian map file")
 @click.option("--mesh_file", "-M", type=str, help="mesh file")
 @click.option("--camera_path_file", "-C", type=str, help="camera path file")
 def main(gaussian_file=None, mesh_file=None, camera_path_file=None):
     # start gui process
-    mp.set_start_method("spawn")
-    init_event = mp.Event()
-    q_mapper2gui = mp.Queue()
+    mp_ctx = _get_mp_context()
+    init_event = mp_ctx.Event()
+    q_mapper2gui = mp_ctx.Queue()
     params_gui = {
         "mapper_receive": q_mapper2gui,
     }
-    gui_process = mp.Process(
+    gui_process = mp_ctx.Process(
         target=gui.run,
         args=(init_event, None, params_gui),
     )

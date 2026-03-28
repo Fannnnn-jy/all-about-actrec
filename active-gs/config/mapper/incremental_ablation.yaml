@@ -1,6 +1,7 @@
 mapper_type: incremental_ablation
 # mapper setup
 use_voxel_filter: False
+depth_mode: gt
 
 # for voxel map
 voxel_map:

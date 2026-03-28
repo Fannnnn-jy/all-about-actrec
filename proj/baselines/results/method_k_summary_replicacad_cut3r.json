@@ -1,0 +1,674 @@
+{
+  "dataset_filter": "replicacad/*",
+  "input_glob": "*_cut3r.json",
+  "fill_rule": "for each file, extend missing k in [1,20] using metrics from the largest existing k in that file",
+  "max_k": 20,
+  "methods": {
+    "active-gs-gt-depth": {
+      "files": [
+        "active-gs-gt-depth_replicacad__apt_0_run_000_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_0_run_001_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_0_run_002_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_1_run_000_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_1_run_001_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_1_run_002_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_2_run_000_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_2_run_001_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_2_run_002_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_3_run_000_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_3_run_001_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_3_run_002_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_4_run_000_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_4_run_001_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_4_run_002_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_5_run_000_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_5_run_001_cut3r.json",
+        "active-gs-gt-depth_replicacad__apt_5_run_002_cut3r.json"
+      ],
+      "num_files": 18,
+      "rows": [
+        {
+          "k": 1,
+          "num_files": 18,
+          "coverage_mean": 0.07951083333333334,
+          "coverage_std": 0.03980084755972192,
+          "cd_mean": 1.6891908333333334,
+          "cd_std": 0.4946225360306192,
+          "l2_mean": 5.855046166666666,
+          "l2_std": 5.502261230166903
+        },
+        {
+          "k": 2,
+          "num_files": 18,
+          "coverage_mean": 0.2540489444444444,
+          "coverage_std": 0.046331435071992395,
+          "cd_mean": 1.3746937222222222,
+          "cd_std": 0.3242237125740678,
+          "l2_mean": 7.168912777777777,
+          "l2_std": 6.502864906746262
+        },
+        {
+          "k": 3,
+          "num_files": 18,
+          "coverage_mean": 0.3835497777777778,
+          "coverage_std": 0.0852199266946382,
+          "cd_mean": 0.5048645555555555,
+          "cd_std": 0.2546570802450102,
+          "l2_mean": 5.842875444444444,
+          "l2_std": 3.242384985193088
+        },
+        {
+          "k": 4,
+          "num_files": 18,
+          "coverage_mean": 0.4653236666666667,
+          "coverage_std": 0.07920492543256245,
+          "cd_mean": 0.40812916666666665,
+          "cd_std": 0.19824399337803963,
+          "l2_mean": 41.49364005555555,
+          "l2_std": 148.8764804038253
+        },
+        {
+          "k": 5,
+          "num_files": 18,
+          "coverage_mean": 0.5037611666666666,
+          "coverage_std": 0.07377216186584958,
+          "cd_mean": 0.3483445,
+          "cd_std": 0.12442582718375278,
+          "l2_mean": 37.63883127777777,
+          "l2_std": 133.1231456064781
+        },
+        {
+          "k": 6,
+          "num_files": 18,
+          "coverage_mean": 0.5266295,
+          "coverage_std": 0.07638315185391926,
+          "cd_mean": 0.31392194444444443,
+          "cd_std": 0.0884018132660136,
+          "l2_mean": 36.0171345,
+          "l2_std": 127.99490630184829
+        },
+        {
+          "k": 7,
+          "num_files": 18,
+          "coverage_mean": 0.5411825555555556,
+          "coverage_std": 0.07936895112085514,
+          "cd_mean": 0.29356327777777774,
+          "cd_std": 0.08298368930418767,
+          "l2_mean": 34.33761022222222,
+          "l2_std": 121.82357371602507
+        },
+        {
+          "k": 8,
+          "num_files": 18,
+          "coverage_mean": 0.591729111111111,
+          "coverage_std": 0.07251135440734544,
+          "cd_mean": 0.28611961111111106,
+          "cd_std": 0.05808994274029703,
+          "l2_mean": 34.38120572222223,
+          "l2_std": 119.9508020798997
+        },
+        {
+          "k": 9,
+          "num_files": 18,
+          "coverage_mean": 0.6159098888888889,
+          "coverage_std": 0.07088238502452801,
+          "cd_mean": 0.273611,
+          "cd_std": 0.046988258143214175,
+          "l2_mean": 33.901219,
+          "l2_std": 118.91300715428159
+        },
+        {
+          "k": 10,
+          "num_files": 18,
+          "coverage_mean": 0.6536383888888889,
+          "coverage_std": 0.04984450186010587,
+          "cd_mean": 0.2708828888888889,
+          "cd_std": 0.054467931147999464,
+          "l2_mean": 27.465070055555557,
+          "l2_std": 93.60992834373292
+        },
+        {
+          "k": 11,
+          "num_files": 18,
+          "coverage_mean": 0.6798603333333334,
+          "coverage_std": 0.03737700061981074,
+          "cd_mean": 0.26951694444444446,
+          "cd_std": 0.0501654612806153,
+          "l2_mean": 26.773177777777775,
+          "l2_std": 91.53262569434173
+        },
+        {
+          "k": 12,
+          "num_files": 18,
+          "coverage_mean": 0.6970034444444444,
+          "coverage_std": 0.036425351610019904,
+          "cd_mean": 0.2661010555555555,
+          "cd_std": 0.04941396504978484,
+          "l2_mean": 49.27561716666666,
+          "l2_std": 110.20858233491589
+        },
+        {
+          "k": 13,
+          "num_files": 18,
+          "coverage_mean": 0.7096068888888889,
+          "coverage_std": 0.03429284626709725,
+          "cd_mean": 0.2636372777777778,
+          "cd_std": 0.05103485405072102,
+          "l2_mean": 48.413144277777775,
+          "l2_std": 109.42490228167814
+        },
+        {
+          "k": 14,
+          "num_files": 18,
+          "coverage_mean": 0.7206190555555555,
+          "coverage_std": 0.03543210979460458,
+          "cd_mean": 0.26618494444444446,
+          "cd_std": 0.05001915648081711,
+          "l2_mean": 48.042881944444446,
+          "l2_std": 102.24138596079077
+        },
+        {
+          "k": 15,
+          "num_files": 18,
+          "coverage_mean": 0.7304332777777778,
+          "coverage_std": 0.024240712906196,
+          "cd_mean": 0.2688376111111111,
+          "cd_std": 0.05415895401925591,
+          "l2_mean": 46.3646915,
+          "l2_std": 96.58203558927471
+        },
+        {
+          "k": 16,
+          "num_files": 18,
+          "coverage_mean": 0.7392673888888889,
+          "coverage_std": 0.020736175539752568,
+          "cd_mean": 0.2612185555555555,
+          "cd_std": 0.04155407885878917,
+          "l2_mean": 44.14080222222222,
+          "l2_std": 89.08602666006807
+        },
+        {
+          "k": 17,
+          "num_files": 18,
+          "coverage_mean": 0.7490272777777778,
+          "coverage_std": 0.018687665322362164,
+          "cd_mean": 0.26624672222222223,
+          "cd_std": 0.04611199467697647,
+          "l2_mean": 41.76554838888889,
+          "l2_std": 84.10030582873328
+        },
+        {
+          "k": 18,
+          "num_files": 18,
+          "coverage_mean": 0.7552817222222222,
+          "coverage_std": 0.017852351867488406,
+          "cd_mean": 0.26266416666666664,
+          "cd_std": 0.0400310802991459,
+          "l2_mean": 50.48918855555556,
+          "l2_std": 85.34855488943587
+        },
+        {
+          "k": 19,
+          "num_files": 18,
+          "coverage_mean": 0.7621327777777778,
+          "coverage_std": 0.016322626404117545,
+          "cd_mean": 0.2579185555555556,
+          "cd_std": 0.03293777258748216,
+          "l2_mean": 46.66114538888889,
+          "l2_std": 76.03277523302103
+        },
+        {
+          "k": 20,
+          "num_files": 18,
+          "coverage_mean": 0.7666472222222223,
+          "coverage_std": 0.017835530585994644,
+          "cd_mean": 0.26299633333333333,
+          "cd_std": 0.03939497682869395,
+          "l2_mean": 42.83264044444444,
+          "l2_std": 69.5164858729342
+        }
+      ]
+    },
+    "active-gs-pred-depth": {
+      "files": [
+        "active-gs-pred-depth_replicacad__apt_0_run_000_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_0_run_001_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_0_run_002_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_1_run_000_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_1_run_001_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_1_run_002_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_2_run_000_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_2_run_001_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_2_run_002_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_3_run_000_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_3_run_001_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_3_run_002_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_4_run_000_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_4_run_001_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_4_run_002_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_5_run_000_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_5_run_001_cut3r.json",
+        "active-gs-pred-depth_replicacad__apt_5_run_002_cut3r.json"
+      ],
+      "num_files": 18,
+      "rows": [
+        {
+          "k": 1,
+          "num_files": 18,
+          "coverage_mean": 0.07951083333333334,
+          "coverage_std": 0.03980084755972192,
+          "cd_mean": 1.694599888888889,
+          "cd_std": 0.49472661197651924,
+          "l2_mean": 5.855046166666666,
+          "l2_std": 5.502261230166903
+        },
+        {
+          "k": 2,
+          "num_files": 18,
+          "coverage_mean": 0.26977766666666664,
+          "coverage_std": 0.10424242348860552,
+          "cd_mean": 1.471336888888889,
+          "cd_std": 0.452724477765437,
+          "l2_mean": 6.379214,
+          "l2_std": 5.372679027528817
+        },
+        {
+          "k": 3,
+          "num_files": 18,
+          "coverage_mean": 0.3539547222222222,
+          "coverage_std": 0.08053361838305344,
+          "cd_mean": 0.5408840555555555,
+          "cd_std": 0.46601928953215277,
+          "l2_mean": 74.35312788888888,
+          "l2_std": 278.5902625400033
+        },
+        {
+          "k": 4,
+          "num_files": 18,
+          "coverage_mean": 0.43942549999999997,
+          "coverage_std": 0.078168757714213,
+          "cd_mean": 0.5992941666666667,
+          "cd_std": 0.675407305876918,
+          "l2_mean": 52.213482,
+          "l2_std": 189.11255880095433
+        },
+        {
+          "k": 5,
+          "num_files": 18,
+          "coverage_mean": 0.49500133333333335,
+          "coverage_std": 0.07167865452916308,
+          "cd_mean": 0.548614,
+          "cd_std": 0.5762804634549821,
+          "l2_mean": 50.546859000000005,
+          "l2_std": 177.13747971028832
+        },
+        {
+          "k": 6,
+          "num_files": 18,
+          "coverage_mean": 0.5386440555555556,
+          "coverage_std": 0.066824958650253,
+          "cd_mean": 0.5362716111111111,
+          "cd_std": 0.537714167247819,
+          "l2_mean": 44.95344511111111,
+          "l2_std": 153.77841314918044
+        },
+        {
+          "k": 7,
+          "num_files": 18,
+          "coverage_mean": 0.5717095555555556,
+          "coverage_std": 0.04949078100484104,
+          "cd_mean": 0.47559638888888883,
+          "cd_std": 0.5350298889901323,
+          "l2_mean": 44.96125272222222,
+          "l2_std": 153.78506940196
+        },
+        {
+          "k": 8,
+          "num_files": 18,
+          "coverage_mean": 0.5820365,
+          "coverage_std": 0.05236706763823785,
+          "cd_mean": 0.4721666111111111,
+          "cd_std": 0.5333758763041666,
+          "l2_mean": 44.51889461111111,
+          "l2_std": 153.87875129361075
+        },
+        {
+          "k": 9,
+          "num_files": 18,
+          "coverage_mean": 0.5986412222222222,
+          "coverage_std": 0.056021071232722146,
+          "cd_mean": 0.4979915000000001,
+          "cd_std": 0.5411450440044548,
+          "l2_mean": 74.04853844444445,
+          "l2_std": 188.16297295712658
+        },
+        {
+          "k": 10,
+          "num_files": 18,
+          "coverage_mean": 0.6132266666666667,
+          "coverage_std": 0.05907460336726773,
+          "cd_mean": 0.49801983333333333,
+          "cd_std": 0.5472744103279502,
+          "l2_mean": 84.52758166666666,
+          "l2_std": 180.71663102033327
+        },
+        {
+          "k": 11,
+          "num_files": 18,
+          "coverage_mean": 0.6242452222222222,
+          "coverage_std": 0.06110269715955949,
+          "cd_mean": 0.5077247777777778,
+          "cd_std": 0.5460812804298922,
+          "l2_mean": 88.74926811111112,
+          "l2_std": 179.64942061547413
+        },
+        {
+          "k": 12,
+          "num_files": 18,
+          "coverage_mean": 0.6274724444444444,
+          "coverage_std": 0.06374652293892169,
+          "cd_mean": 0.5012289999999999,
+          "cd_std": 0.5478484854647314,
+          "l2_mean": 84.25927088888889,
+          "l2_std": 174.31303265107266
+        },
+        {
+          "k": 13,
+          "num_files": 18,
+          "coverage_mean": 0.6308187222222222,
+          "coverage_std": 0.06641355998322226,
+          "cd_mean": 0.49872805555555555,
+          "cd_std": 0.5482705542719937,
+          "l2_mean": 83.83874705555556,
+          "l2_std": 174.00153572037877
+        },
+        {
+          "k": 14,
+          "num_files": 18,
+          "coverage_mean": 0.631609,
+          "coverage_std": 0.06693391377819369,
+          "cd_mean": 0.49996877777777776,
+          "cd_std": 0.5484307262660695,
+          "l2_mean": 83.80972188888889,
+          "l2_std": 174.01338595839206
+        },
+        {
+          "k": 15,
+          "num_files": 18,
+          "coverage_mean": 0.6327731111111111,
+          "coverage_std": 0.06830758676903961,
+          "cd_mean": 0.5004312222222222,
+          "cd_std": 0.5485879528965003,
+          "l2_mean": 83.82245905555556,
+          "l2_std": 174.0072325908881
+        },
+        {
+          "k": 16,
+          "num_files": 18,
+          "coverage_mean": 0.6339681666666667,
+          "coverage_std": 0.06938488581356253,
+          "cd_mean": 0.4955221666666667,
+          "cd_std": 0.5505444470489846,
+          "l2_mean": 83.80583233333333,
+          "l2_std": 174.01451415088806
+        },
+        {
+          "k": 17,
+          "num_files": 18,
+          "coverage_mean": 0.6342327222222222,
+          "coverage_std": 0.06967708503104043,
+          "cd_mean": 0.49512294444444443,
+          "cd_std": 0.5509790923992057,
+          "l2_mean": 83.81015522222224,
+          "l2_std": 174.01259429510054
+        },
+        {
+          "k": 18,
+          "num_files": 18,
+          "coverage_mean": 0.634670111111111,
+          "coverage_std": 0.07008682708444884,
+          "cd_mean": 0.4923691111111111,
+          "cd_std": 0.5515754980737642,
+          "l2_mean": 83.78456711111112,
+          "l2_std": 174.02402275425644
+        },
+        {
+          "k": 19,
+          "num_files": 18,
+          "coverage_mean": 0.634670111111111,
+          "coverage_std": 0.07008682708444884,
+          "cd_mean": 0.4923691111111111,
+          "cd_std": 0.5515754980737642,
+          "l2_mean": 83.78456711111112,
+          "l2_std": 174.02402275425644
+        },
+        {
+          "k": 20,
+          "num_files": 18,
+          "coverage_mean": 0.634670111111111,
+          "coverage_std": 0.07008682708444884,
+          "cd_mean": 0.4923691111111111,
+          "cd_std": 0.5515754980737642,
+          "l2_mean": 83.78456711111112,
+          "l2_std": 174.02402275425644
+        }
+      ]
+    },
+    "random": {
+      "files": [
+        "random_replicacad__apt_0_run_000_cut3r.json",
+        "random_replicacad__apt_0_run_001_cut3r.json",
+        "random_replicacad__apt_0_run_002_cut3r.json",
+        "random_replicacad__apt_1_run_000_cut3r.json",
+        "random_replicacad__apt_1_run_001_cut3r.json",
+        "random_replicacad__apt_1_run_002_cut3r.json",
+        "random_replicacad__apt_2_run_000_cut3r.json",
+        "random_replicacad__apt_2_run_001_cut3r.json",
+        "random_replicacad__apt_2_run_002_cut3r.json"
+      ],
+      "num_files": 9,
+      "rows": [
+        {
+          "k": 1,
+          "num_files": 9,
+          "coverage_mean": 0.07665077777777779,
+          "coverage_std": 0.025815740597884926,
+          "cd_mean": 1.613769777777778,
+          "cd_std": 0.6917086341380031,
+          "l2_mean": 3.4447039999999998,
+          "l2_std": 3.5468775740089105
+        },
+        {
+          "k": 2,
+          "num_files": 9,
+          "coverage_mean": 0.13193144444444446,
+          "coverage_std": 0.030458430232809332,
+          "cd_mean": 1.2621467777777777,
+          "cd_std": 0.4613107368562318,
+          "l2_mean": 5.339559777777778,
+          "l2_std": 4.479193211559911
+        },
+        {
+          "k": 3,
+          "num_files": 9,
+          "coverage_mean": 0.1924418888888889,
+          "coverage_std": 0.03856679012784746,
+          "cd_mean": 2.248121888888889,
+          "cd_std": 2.228113531241492,
+          "l2_mean": 41.01223233333334,
+          "l2_std": 74.25210073457647
+        },
+        {
+          "k": 4,
+          "num_files": 9,
+          "coverage_mean": 0.22565966666666665,
+          "coverage_std": 0.041044373361846645,
+          "cd_mean": 1.3807346666666667,
+          "cd_std": 0.720801515798289,
+          "l2_mean": 40.63704233333333,
+          "l2_std": 74.01292486081529
+        },
+        {
+          "k": 5,
+          "num_files": 9,
+          "coverage_mean": 0.2595681111111111,
+          "coverage_std": 0.03215622094796465,
+          "cd_mean": 1.1253027777777778,
+          "cd_std": 0.6077709606054603,
+          "l2_mean": 38.488414222222225,
+          "l2_std": 70.36468539125656
+        },
+        {
+          "k": 6,
+          "num_files": 9,
+          "coverage_mean": 0.2954841111111111,
+          "coverage_std": 0.03015342805071883,
+          "cd_mean": 0.7355156666666667,
+          "cd_std": 0.5402163625355225,
+          "l2_mean": 46.775255,
+          "l2_std": 81.8447047228188
+        },
+        {
+          "k": 7,
+          "num_files": 9,
+          "coverage_mean": 0.32032211111111114,
+          "coverage_std": 0.028858722395854387,
+          "cd_mean": 0.5222954444444444,
+          "cd_std": 0.26831466417668437,
+          "l2_mean": 44.28785233333333,
+          "l2_std": 75.51814031033516
+        },
+        {
+          "k": 8,
+          "num_files": 9,
+          "coverage_mean": 0.3393951111111111,
+          "coverage_std": 0.018506104454983654,
+          "cd_mean": 0.5533686666666667,
+          "cd_std": 0.27893713798751624,
+          "l2_mean": 42.286439333333334,
+          "l2_std": 71.32999427728757
+        },
+        {
+          "k": 9,
+          "num_files": 9,
+          "coverage_mean": 0.37475277777777777,
+          "coverage_std": 0.029659002001557553,
+          "cd_mean": 0.5504576666666667,
+          "cd_std": 0.2976629011150403,
+          "l2_mean": 43.036147222222226,
+          "l2_std": 69.64363235318136
+        },
+        {
+          "k": 10,
+          "num_files": 9,
+          "coverage_mean": 0.39129488888888886,
+          "coverage_std": 0.031448550754259084,
+          "cd_mean": 0.4519686666666667,
+          "cd_std": 0.24118132164411074,
+          "l2_mean": 40.56805799999999,
+          "l2_std": 65.22879431168838
+        },
+        {
+          "k": 11,
+          "num_files": 9,
+          "coverage_mean": 0.4083631111111111,
+          "coverage_std": 0.02825361112198048,
+          "cd_mean": 0.3441484444444444,
+          "cd_std": 0.1020382468403241,
+          "l2_mean": 38.60689655555555,
+          "l2_std": 61.47739383403351
+        },
+        {
+          "k": 12,
+          "num_files": 9,
+          "coverage_mean": 0.4150005555555556,
+          "coverage_std": 0.027219726458381905,
+          "cd_mean": 0.33469622222222223,
+          "cd_std": 0.08803612407766079,
+          "l2_mean": 36.418729111111105,
+          "l2_std": 57.17302387144693
+        },
+        {
+          "k": 13,
+          "num_files": 9,
+          "coverage_mean": 0.4439018888888889,
+          "coverage_std": 0.03155182469963573,
+          "cd_mean": 0.3137374444444444,
+          "cd_std": 0.09202123493594185,
+          "l2_mean": 35.228676,
+          "l2_std": 55.525117645595735
+        },
+        {
+          "k": 14,
+          "num_files": 9,
+          "coverage_mean": 0.46010300000000004,
+          "coverage_std": 0.02983278993546084,
+          "cd_mean": 0.3146107777777778,
+          "cd_std": 0.10604753407765133,
+          "l2_mean": 35.498099777777774,
+          "l2_std": 50.423940990468964
+        },
+        {
+          "k": 15,
+          "num_files": 9,
+          "coverage_mean": 0.47374111111111117,
+          "coverage_std": 0.026019253582446465,
+          "cd_mean": 0.2933967777777778,
+          "cd_std": 0.07471975141342449,
+          "l2_mean": 32.801372444444446,
+          "l2_std": 44.74106454833267
+        },
+        {
+          "k": 16,
+          "num_files": 9,
+          "coverage_mean": 0.48929744444444445,
+          "coverage_std": 0.02244644582165941,
+          "cd_mean": 0.3085684444444444,
+          "cd_std": 0.0711676198111209,
+          "l2_mean": 30.483915999999997,
+          "l2_std": 39.523896010880435
+        },
+        {
+          "k": 17,
+          "num_files": 9,
+          "coverage_mean": 0.49116766666666667,
+          "coverage_std": 0.02056310992476035,
+          "cd_mean": 0.3012134444444444,
+          "cd_std": 0.07052844703791689,
+          "l2_mean": 30.457622444444446,
+          "l2_std": 39.529965858369465
+        },
+        {
+          "k": 18,
+          "num_files": 9,
+          "coverage_mean": 0.493415,
+          "coverage_std": 0.01970696239629256,
+          "cd_mean": 0.3012347777777778,
+          "cd_std": 0.07122593826187165,
+          "l2_mean": 30.39142444444444,
+          "l2_std": 39.567125421136076
+        },
+        {
+          "k": 19,
+          "num_files": 9,
+          "coverage_mean": 0.4942885555555556,
+          "coverage_std": 0.019605824560353445,
+          "cd_mean": 0.304626,
+          "cd_std": 0.06884876288406835,
+          "l2_mean": 30.562855777777777,
+          "l2_std": 39.48629947846152
+        },
+        {
+          "k": 20,
+          "num_files": 9,
+          "coverage_mean": 0.4943263333333333,
+          "coverage_std": 0.01963631337315864,
+          "cd_mean": 0.2949145555555555,
+          "cd_std": 0.07297095506373465,
+          "l2_mean": 30.545887666666665,
+          "l2_std": 39.49534892289237
+        }
+      ]
+    }
+  }
+}

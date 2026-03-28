@@ -1,0 +1,228 @@
+{
+  "scene_id": "replicacad/apt_0",
+  "method": "active-gs-gt-depth",
+  "run_id": "run_002",
+  "max_views": 20,
+  "metrics_by_k": [
+    {
+      "k": 1,
+      "voxel_coverage": 0.113845,
+      "chamfer_distance": 0.890226,
+      "depth_l2_voxel": 0.215439,
+      "scale": 1.0,
+      "pred_points": 196608,
+      "gt_points_k": 262144,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 2,
+      "voxel_coverage": 0.193315,
+      "chamfer_distance": 0.84134,
+      "depth_l2_voxel": 0.395347,
+      "scale": 1.0,
+      "pred_points": 393216,
+      "gt_points_k": 524288,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 3,
+      "voxel_coverage": 0.301344,
+      "chamfer_distance": 0.407977,
+      "depth_l2_voxel": 4.141474,
+      "scale": 0.144104,
+      "pred_points": 589824,
+      "gt_points_k": 786432,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 4,
+      "voxel_coverage": 0.511174,
+      "chamfer_distance": 0.318254,
+      "depth_l2_voxel": 2.676299,
+      "scale": 0.264392,
+      "pred_points": 786432,
+      "gt_points_k": 1048576,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 5,
+      "voxel_coverage": 0.529039,
+      "chamfer_distance": 0.310218,
+      "depth_l2_voxel": 2.515333,
+      "scale": 0.257929,
+      "pred_points": 983040,
+      "gt_points_k": 1310720,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 6,
+      "voxel_coverage": 0.53464,
+      "chamfer_distance": 0.309953,
+      "depth_l2_voxel": 2.367424,
+      "scale": 0.289112,
+      "pred_points": 1179648,
+      "gt_points_k": 1572864,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 7,
+      "voxel_coverage": 0.558656,
+      "chamfer_distance": 0.300703,
+      "depth_l2_voxel": 2.196502,
+      "scale": 0.224731,
+      "pred_points": 1376256,
+      "gt_points_k": 1835008,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 8,
+      "voxel_coverage": 0.672506,
+      "chamfer_distance": 0.322147,
+      "depth_l2_voxel": 1.883667,
+      "scale": 0.218464,
+      "pred_points": 1572864,
+      "gt_points_k": 2097152,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 9,
+      "voxel_coverage": 0.686929,
+      "chamfer_distance": 0.326363,
+      "depth_l2_voxel": 3.264937,
+      "scale": 0.202076,
+      "pred_points": 1769472,
+      "gt_points_k": 2359296,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 10,
+      "voxel_coverage": 0.698781,
+      "chamfer_distance": 0.294552,
+      "depth_l2_voxel": 2.967274,
+      "scale": 0.205149,
+      "pred_points": 1966080,
+      "gt_points_k": 2621440,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 11,
+      "voxel_coverage": 0.715063,
+      "chamfer_distance": 0.342369,
+      "depth_l2_voxel": 2.938964,
+      "scale": 0.158129,
+      "pred_points": 2162688,
+      "gt_points_k": 2883584,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 12,
+      "voxel_coverage": 0.742198,
+      "chamfer_distance": 0.310395,
+      "depth_l2_voxel": 34.416593,
+      "scale": 0.216192,
+      "pred_points": 2359296,
+      "gt_points_k": 3145728,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 13,
+      "voxel_coverage": 0.749156,
+      "chamfer_distance": 0.276696,
+      "depth_l2_voxel": 31.970982,
+      "scale": 0.259041,
+      "pred_points": 2555904,
+      "gt_points_k": 3407872,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 14,
+      "voxel_coverage": 0.760464,
+      "chamfer_distance": 0.295467,
+      "depth_l2_voxel": 71.951501,
+      "scale": 0.286027,
+      "pred_points": 2752512,
+      "gt_points_k": 3670016,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 15,
+      "voxel_coverage": 0.761618,
+      "chamfer_distance": 0.263073,
+      "depth_l2_voxel": 71.745565,
+      "scale": 0.26748,
+      "pred_points": 2949120,
+      "gt_points_k": 3932130,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 16,
+      "voxel_coverage": 0.769436,
+      "chamfer_distance": 0.235164,
+      "depth_l2_voxel": 67.630549,
+      "scale": 0.278629,
+      "pred_points": 3145728,
+      "gt_points_k": 4194274,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 17,
+      "voxel_coverage": 0.773763,
+      "chamfer_distance": 0.226281,
+      "depth_l2_voxel": 64.473242,
+      "scale": 0.291918,
+      "pred_points": 3342336,
+      "gt_points_k": 4456418,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 18,
+      "voxel_coverage": 0.776256,
+      "chamfer_distance": 0.253692,
+      "depth_l2_voxel": 59.410622,
+      "scale": 0.311041,
+      "pred_points": 3538944,
+      "gt_points_k": 4718562,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 19,
+      "voxel_coverage": 0.778342,
+      "chamfer_distance": 0.240411,
+      "depth_l2_voxel": 58.905702,
+      "scale": 0.302848,
+      "pred_points": 3735552,
+      "gt_points_k": 4980706,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    },
+    {
+      "k": 20,
+      "voxel_coverage": 0.782077,
+      "chamfer_distance": 0.228626,
+      "depth_l2_voxel": 58.345715,
+      "scale": 0.284838,
+      "pred_points": 3932160,
+      "gt_points_k": 5242850,
+      "n_surface_voxels": 167307,
+      "n_gt_voxels": 182105
+    }
+  ]
+}

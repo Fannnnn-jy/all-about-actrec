@@ -1,5 +1,5 @@
 # set -e
-DATA_DIR=proj/data/replica_v1
+DATA_DIR=data/proj/replica_v1
 
 for p in {a..q}
 do

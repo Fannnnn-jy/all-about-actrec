@@ -1,3 +1,4 @@
+import json
 import math
 import torch.multiprocessing as mp
 import os
@@ -8,6 +9,7 @@ import open3d as o3d
 import pdb
 import pickle
 import numpy as np
+from scipy.spatial.transform import Rotation
 
 
 class Camera:
@@ -188,7 +190,7 @@ class TextColors:
 class MissionRecorder:
     def __init__(self, save_dir, cfg):
         self.save_dir = save_dir
-        self.budget = cfg.budget
+        self.max_frames = int(cfg.max_frames)
         self.record_interval = cfg.record_interval
         self.record_time = cfg.record_interval  # first record time
 
@@ -204,7 +206,7 @@ class MissionRecorder:
 
     @property
     def is_alive(self):
-        return self.t_mission < self.budget
+        return len(self.camera_params_list) < self.max_frames
 
     def save_dataframe(self, dataframe, frame_index):
         extrinsic = dataframe["extrinsic"].cpu().view(-1).numpy().tolist()
@@ -267,7 +269,9 @@ class MissionRecorder:
 
     def update_path(self, path, path_length):
         self.accum_path_length += path_length
-        self.selected_pose_list.append(path[-1].detach().cpu().view(-1).numpy())
+        self.selected_pose_list.append(
+            path[-1].detach().cpu().clone().numpy().reshape(-1)
+        )
 
         if self.record_global_path:
             # non-keyframe
@@ -295,6 +299,50 @@ class MissionRecorder:
             print("----------save global path----------")
         else:
             print("global path not recorded")
+
+    def save_baseline_poses(self, save_path, metadata=None, simulator=None):
+        if len(self.selected_pose_list) == 0:
+            print("no keyframe poses to save for baseline")
+            return
+        os.makedirs(os.path.dirname(save_path), exist_ok=True)
+        poses = np.stack(self.selected_pose_list, axis=0).reshape(-1, 4, 4)  # (N, 4, 4)
+
+        views = []
+        for i, c2w in enumerate(poses):
+            if simulator is not None:
+                c2w = simulator.planner_to_json_pose(c2w)
+            print("c2www", c2w)
+            R = c2w[:3, :3]
+            t = c2w[:3, 3]
+            M = np.array([
+                [0., 0., -1.],
+                [0., 1., 0.],
+                [1., 0., 0.],
+            ], dtype=np.float32)
+            R = R @ M
+
+            print("R", R)
+
+            quat_xyzw = Rotation.from_matrix(R).as_quat()  # scipy returns xyzw
+            quat_wxyz = [float(quat_xyzw[3]), float(quat_xyzw[0]),
+                         float(quat_xyzw[1]), float(quat_xyzw[2])]
+            views.append({
+                "view_idx": i,
+                "position": t.tolist(),
+                "quaternion_wxyz": quat_wxyz,
+            })
+
+        output = {}
+        if metadata is not None:
+            output.update(metadata)
+        output["quaternion_convention"] = "wxyz"
+        output["coordinate_frame"] = "camera_to_world"
+        output["up_axis"] = "z"
+        output["views"] = views
+
+        with open(save_path, "w") as f:
+            json.dump(output, f, indent=2)
+        print(f"----------save {len(poses)} baseline poses to {save_path}----------")
 
     def update_time(self, item, time_consumption):
         self.time_dict[item] += time_consumption

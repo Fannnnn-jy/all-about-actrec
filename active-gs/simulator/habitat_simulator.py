@@ -133,8 +133,14 @@ class HabitatSimulator:
 
         scene_up_axis = str(scene_cfg.get("scene_up_axis", "z"))
         planner_up_axis = str(scene_cfg.get("planner_up_axis", scene_up_axis))
+        self.scene_up_axis = scene_up_axis
+        self.planner_up_axis = planner_up_axis
         self.scene_to_world = _axis_alignment_matrix(scene_up_axis, planner_up_axis)
         self.world_to_scene = np.linalg.inv(self.scene_to_world).astype(np.float32)
+        # scene → Habitat (Y-up) world frame: e.g. Z-up scene → Y-up Habitat
+        self.scene_to_habitat = _axis_alignment_matrix(scene_up_axis, "y")
+        self.habitat_to_scene = np.linalg.inv(self.scene_to_habitat).astype(np.float32)
+        self.world_to_z_up = _axis_alignment_matrix(planner_up_axis, "z") # id
 
         self.mesh = _load_scene_mesh(mesh_path, world_from_scene=self.scene_to_world)
         self.bbox = np.array(self.mesh.bounding_box.bounds)
@@ -156,6 +162,9 @@ class HabitatSimulator:
             int(getattr(simulator_cfg, "debug_log_interval", 1)), 1
         )
         self._sim_step = 0
+
+        self.init_pos = np.array([0, -1, 0.5])
+        self.init_quat = quaternion.from_rotation_matrix(np.eye(3)) # [1, 0, 0, 0]  # [w, x, y, z]
 
         # all sensors have the same intrinsic
         for sensor_type in simulator_cfg.sensor.sensor_type:
@@ -201,42 +210,83 @@ class HabitatSimulator:
         print("\n ----------load habitat simulator----------")
         self.data = {}
 
+    def planner_to_habitat_pose(self, c2w):
+        c2w = np.asarray(c2w, dtype=np.float32).reshape(4, 4)
+        c2w_scene_cv = self.world_to_scene @ c2w
+        c2w_scene_gl = opencv_to_opengl_camera(c2w_scene_cv)
+        return self.scene_to_habitat @ c2w_scene_gl
+
+    def habitat_to_planner_pose(self, c2w_habitat):
+        c2w_habitat = np.asarray(c2w_habitat, dtype=np.float32).reshape(4, 4)
+        c2w_scene_gl = self.habitat_to_scene @ c2w_habitat
+        c2w_scene_cv = opengl_to_opencv_camera(c2w_scene_gl)
+        return self.scene_to_world @ c2w_scene_cv
+    
+    def yup_world_to_zup_world_c2w(self, c2w_yup):
+        c2w_yup = np.asarray(c2w_yup, dtype=np.float32).reshape(4, 4)
+
+        T_z_from_y = np.array([
+            [1, 0, 0, 0],
+            [0, 0, -1, 0],
+            [0, 1, 0, 0],
+            [0, 0, 0, 1],
+        ], dtype=np.float32)
+
+        return T_z_from_y @ c2w_yup
+
+    def planner_to_json_pose(self, c2w):
+        # Export poses through the same Habitat transform path used at render time,
+        # then convert them into a canonical OpenCV camera_to_world matrix in Z-up.
+        # print("c2w", c2w)
+        # c2w_habitat = self.planner_to_habitat_pose(c2w)
+        # print("c2w_habitat", c2w_habitat)
+        # c2w_world = self.habitat_to_planner_pose(c2w_habitat)
+        c2w_world = self.yup_world_to_zup_world_c2w(c2w)
+        # print("c2w_world", c2w_world)
+        # return self.world_to_z_up @ c2w_world
+        
+        return c2w_world
+
     def simulate(self, c2w, valid_mask_only=False, require_gt=False):
         self._sim_step += 1
-        # simulate agent motion
-        c2w_scene_cv = self.world_to_scene @ c2w.numpy()
-        c2w_habitat = opencv_to_opengl_camera(c2w_scene_cv)
+        # Transform: world (planner frame) → scene → Habitat (Y-up, OpenGL camera)
+        c2w_habitat = self.planner_to_habitat_pose(c2w.numpy())
         orientation = quaternion.from_rotation_matrix(c2w_habitat[:3, :3])
-        position = np.array(c2w_habitat[:3, 3])
+        position = np.array(c2w_habitat[:3, 3], dtype=np.float64)
+
         agent_state = habitat_sim.agent.AgentState(position, orientation)
         self.sim.get_agent(0).set_state(agent_state)
 
-        if self.debug_log_pose and self._sim_step % self.debug_log_interval == 0:
-            sensor_tf = np.eye(4, dtype=np.float32)
-            sensor_tf[:3, 3] = self.sensor_position
-            camera_habitat = c2w_habitat @ sensor_tf
-            camera_cv = opengl_to_opencv_camera(camera_habitat)
-            agent_cv = c2w.numpy()
-            print(
-                "\n [sim_pose]",
-                f"step={self._sim_step}",
-                f"agent_cv_xyz={np.round(agent_cv[:3, 3], 4).tolist()}",
-                f"agent_scene_cv_xyz={np.round(c2w_scene_cv[:3, 3], 4).tolist()}",
-                f"sensor_local_xyz={np.round(self.sensor_position, 4).tolist()}",
-                f"camera_cv_xyz={np.round(camera_cv[:3, 3], 4).tolist()}",
-                f"delta_cv_xyz={np.round(camera_cv[:3, 3] - agent_cv[:3, 3], 4).tolist()}",
-            )
-            print(
-                " [sim_pose]",
-                f"agent_habitat_xyz={np.round(c2w_habitat[:3, 3], 4).tolist()}",
-                f"camera_habitat_xyz={np.round(camera_habitat[:3, 3], 4).tolist()}",
-            )
+        # if self.debug_log_pose and self._sim_step % self.debug_log_interval == 0:
+        #     sensor_tf = np.eye(4, dtype=np.float32)
+        #     sensor_tf[:3, 3] = self.sensor_position
+        #     camera_habitat = c2w_habitat @ sensor_tf
+        #     camera_cv = opengl_to_opencv_camera(camera_habitat)
+        #     agent_cv = c2w.numpy()
+        #     print(
+        #         "\n [sim_pose]",
+        #         f"step={self._sim_step}",
+        #         f"agent_cv_xyz={np.round(agent_cv[:3, 3], 4).tolist()}",
+        #         f"agent_scene_cv_xyz={np.round(c2w_scene_cv[:3, 3], 4).tolist()}",
+        #         f"sensor_local_xyz={np.round(self.sensor_position, 4).tolist()}",
+        #         f"camera_cv_xyz={np.round(camera_cv[:3, 3], 4).tolist()}",
+        #         f"delta_cv_xyz={np.round(camera_cv[:3, 3] - agent_cv[:3, 3], 4).tolist()}",
+        #     )
+        #     print(
+        #         " [sim_pose]",
+        #         f"agent_habitat_xyz={np.round(c2w_habitat[:3, 3], 4).tolist()}",
+        #         f"camera_habitat_xyz={np.round(camera_habitat[:3, 3], 4).tolist()}",
+        #     )
 
         # get observations
         obs = self.sim.get_sensor_observations()
         color = obs.get("color", None)
         depth = obs.get("depth", None)
         valid_mask = None
+        # import cv2
+        # bgr_img = cv2.cvtColor(color[:, :, :3], cv2.COLOR_RGB2BGR)
+        # cv2.imwrite("debug.png", bgr_img) 
+        # assert False, "stop here for debugging"
 
         if (
             self.debug_log_pose

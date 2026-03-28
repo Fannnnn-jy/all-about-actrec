@@ -14,9 +14,22 @@ import cv2
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-# from depth_anything_3.api import DepthAnything3
-# depth_model = DepthAnything3.from_pretrained("depth-anything/da3mono-large", cache_dir='/home/ghr/fs/Junyi/model_weights')
-# depth_model = depth_model.to(device=device)
+_DEPTH_ANYTHING_MODEL = None
+_DEPTH_ANYTHING_MODEL_NAME = "depth-anything/da3mono-large"
+_DEPTH_ANYTHING_CACHE_DIR = "/home/ghr/fs/Junyi/model_weights"
+
+
+def get_depth_model():
+    global _DEPTH_ANYTHING_MODEL
+    if _DEPTH_ANYTHING_MODEL is None:
+        from depth_anything_3.api import DepthAnything3
+
+        _DEPTH_ANYTHING_MODEL = DepthAnything3.from_pretrained(
+            _DEPTH_ANYTHING_MODEL_NAME,
+            cache_dir=_DEPTH_ANYTHING_CACHE_DIR,
+        )
+        _DEPTH_ANYTHING_MODEL = _DEPTH_ANYTHING_MODEL.to(device=device)
+    return _DEPTH_ANYTHING_MODEL
 
 def depth_prediction(rgb_np, intrinsic=None):
     if rgb_np.dtype != np.uint8:
@@ -24,7 +37,7 @@ def depth_prediction(rgb_np, intrinsic=None):
     else:
         rgb_uint8 = rgb_np
     img_numpy_list = [rgb_uint8]
-    prediction = depth_model.inference(img_numpy_list, intrinsics=intrinsic)
+    prediction = get_depth_model().inference(img_numpy_list, intrinsics=intrinsic)
     depth_504 = prediction.depth[0]
     depth_512 = cv2.resize(depth_504, (512, 512), interpolation=cv2.INTER_LINEAR)
 
@@ -136,6 +149,11 @@ class IncrementalMapper:
     def __init__(self, cfg, device):
         self.cfg = cfg
         self.device = device
+        self.depth_mode = str(getattr(cfg, "depth_mode", "gt")).lower()
+        if self.depth_mode not in {"gt", "pred"}:
+            raise ValueError(
+                f"unsupported mapper.depth_mode={self.depth_mode}, expected 'gt' or 'pred'"
+            )
 
         # map instance
         self.gaussian_map = None
@@ -190,7 +208,8 @@ class IncrementalMapper:
         dataframe = self.simulator.simulate(path[-1])
         # dataframe = self.simulator.simulate(path[0])
 
-        # dataframe = depth2pred(dataframe) ### 注视掉是原来的深度读取逻辑
+        if self.depth_mode == "pred":
+            dataframe = depth2pred(dataframe)
         
         # visualize_and_analyze(self.simulator.simulate(path[0]), 0) ###
         

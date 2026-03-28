@@ -21,6 +21,10 @@ warnings.simplefilter("ignore")
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def _get_mp_context():
+    return mp.get_context("spawn")
+
+
 @hydra.main(
     version_base=None,
     config_path="./config",
@@ -35,16 +39,16 @@ def main(cfg):
     converged = 0
 
     # set up gui messages
-    mp.set_start_method("spawn")
     if cfg.use_gui:
-        init_event = mp.Event()
-        q_mapper2gui = mp.Queue()
-        q_gui2mapper = mp.Queue()
+        mp_ctx = _get_mp_context()
+        init_event = mp_ctx.Event()
+        q_mapper2gui = mp_ctx.Queue()
+        q_gui2mapper = mp_ctx.Queue()
         params_gui = {
             "mapper_receive": q_mapper2gui,
             "mapper_send": q_gui2mapper,
         }
-        gui_process = mp.Process(
+        gui_process = mp_ctx.Process(
             target=gui.run,
             args=(
                 init_event,

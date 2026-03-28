@@ -78,7 +78,6 @@ class PathPlanner:
 
     # a star: find shortest path from start voxel to all goal voxels
     def search_goal(self, start, goals, voxel_map):
-        t1 = time.time()
         size = voxel_map.size.cpu().numpy()
         dim = voxel_map.dim.cpu().numpy()
         bbox = voxel_map.bbox.cpu().numpy()
@@ -145,13 +144,10 @@ class PathPlanner:
         path_list, travel_distance_list = self.final_output(
             goal_indices, paths, travel_distances
         )
-        t2 = time.time()
-        print(t2 - t1)
         return path_list, travel_distance_list
 
     # dijkstra algorithm: find shortest path from start voxel to all voxels within range
     def search_range(self, start, plan_range, voxel_map):
-        t1 = time.time()
         size = voxel_map.size.cpu().numpy()
         dim = voxel_map.dim.cpu().numpy()
         bbox = voxel_map.bbox.cpu().numpy()
@@ -186,9 +182,6 @@ class PathPlanner:
                         parents[neighbor] = current_node
                         heapq.heappush(priority_queue, (distance, neighbor))
 
-        t2 = time.time()
-        print(t2 - t1)
-
         indices = np.array(list(distances.keys()))
         dists = np.array(list(distances.values()))
 
@@ -199,37 +192,33 @@ class PathPlanner:
         return positions, indices, dists, parents
 
 
-def rotation_from_z(z_axis):
-    y_axis = torch.tensor([0.0, 0.0, -1.0])
+def rotation_from_z(z_axis, world_down=None):
+    if world_down is None:
+        world_down = torch.tensor([0.0, 0.0, -1.0])
+    y_axis = world_down
 
-    # check if the Z-axis is collinear with the Y-axis (i.e., Z == Y or Z == -Y)
+    # check if the Z-axis is collinear with the reference down axis
     if torch.allclose(z_axis, y_axis) or torch.allclose(z_axis, -y_axis):
-        # special case: Z-axis is already aligned with the Y-axis
-        # set X-axis as [1, 0, 0] and Z-axis as [0, 0, -1]
         x_axis = torch.tensor([1.0, 0.0, 0.0])
-        # z_axis = torch.tensor([0.0, 0.0, -1.0])  # Flip Z to point upwards
         y_axis_new = torch.cross(z_axis, x_axis)
-        # y_axis_new = torch.tensor([0.0, -1.0, 0.0])  # Y-axis remains downward
     else:
-        # compute the X-axis using cross product (Y × Z)
         x_axis = torch.cross(y_axis, z_axis)
-        x_axis = x_axis / torch.norm(x_axis)  # Normalize X-axis
-
-        # recompute Y-axis to ensure orthogonality (Z × X)
+        x_axis = x_axis / torch.norm(x_axis)
         y_axis_new = torch.cross(z_axis, x_axis)
 
     y_axis_new = y_axis_new / torch.norm(y_axis_new, dim=-1, keepdim=True)
-    # construct the rotation matrix
     rotation_matrix = torch.column_stack((x_axis, y_axis_new, z_axis))
     return rotation_matrix
 
 
 # assume no roll angles
-def rotation_from_z_batch(z_axis_batch):
+def rotation_from_z_batch(z_axis_batch, world_down=None):
     z_axis_batch = z_axis_batch / torch.norm(z_axis_batch, dim=-1, keepdim=True)
     # shape of z_axis_batch: (batch_size, 3)
     batch_size = z_axis_batch.shape[0]
-    y_axis = torch.tensor([0.0, 0.0, -1.0], device=z_axis_batch.device).expand(
+    if world_down is None:
+        world_down = torch.tensor([0.0, 0.0, -1.0])
+    y_axis = world_down.to(z_axis_batch.device).expand(
         batch_size, -1
     )
 
@@ -316,6 +305,7 @@ def wp2path(
     start_rotation,
     goal_rotation,
     waypoints,
+    world_down=None,
     distance_thre=0.05,
     angle_thre=0.1,
 ):
@@ -327,17 +317,21 @@ def wp2path(
     if len(waypoints) == 1:  # inplace rotation
         path_length = torch.tensor(0)
         num_sample = num_sample_angle
-        interpolated_positions = torch.tensor(waypoints[-1]).repeat(num_sample, 1)
     else:
         diffs = torch.tensor(waypoints[1:] - waypoints[:-1])
         path_length = torch.sum(torch.norm(diffs, dim=1))
         num_sample_xyz = torch.ceil(path_length / distance_thre).long()
         num_sample = max(num_sample_xyz, num_sample_angle)
+
+    num_sample = max(int(num_sample), 1)
+    if len(waypoints) == 1:
+        interpolated_positions = torch.tensor(waypoints[-1]).repeat(num_sample, 1)
+    else:
         interpolated_positions = bezier_curve(waypoints, num_points=num_sample)
 
     t = torch.linspace(0, 1, num_sample)
     interpolated_view_directions = slerp(start_view_direction, goal_view_direction, t)
-    interpolated_rotations = rotation_from_z_batch(interpolated_view_directions)
+    interpolated_rotations = rotation_from_z_batch(interpolated_view_directions, world_down=world_down)
 
     path = torch.eye(4).repeat(num_sample, 1, 1)
     path[:, :3, 3] = torch.tensor(interpolated_positions)

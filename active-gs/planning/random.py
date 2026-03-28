@@ -3,8 +3,8 @@ from utils.common import TextColors
 
 
 class Random(PlanBase):
-    def __init__(self, cfg, device):
-        super().__init__(cfg, device)
+    def __init__(self, cfg, device, planner_up_axis="z"):
+        super().__init__(cfg, device, planner_up_axis=planner_up_axis)
 
     @torch.no_grad
     def cal_utility(self, gaussian_map, voxel_map, candidates, simulator):

@@ -1,10 +1,11 @@
 mapper_type: incremental
 # mapper setup
 use_voxel_filter: False
+depth_mode: gt
 
 # for voxel map
 voxel_map:
-  safety_margin: 0.3
+  safety_margin: 0.0
   map_resolution: [0.2, 0.2, 0.2]
   min_gaussian_per_voxel: 5
 
